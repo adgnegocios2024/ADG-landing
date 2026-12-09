@@ -18,7 +18,10 @@ const preload = fonte
 
 const indexPath = path.join(dist, 'index.html');
 const html = await fs.readFile(indexPath, 'utf8');
-await fs.writeFile(indexPath, html.replace('<!--preload-->', preload).replace('<!--app-->', render()));
+// O build SSR gera caminhos de asset absolutos (/assets/...), que quebram quando o site
+// não está na raiz do domínio (ex.: usuario.github.io/repo/). Torna-os relativos.
+const app = render().replace(/(src|href)="\/assets\//g, '$1="./assets/');
+await fs.writeFile(indexPath, html.replace('<!--preload-->', preload).replace('<!--app-->', app));
 await fs.rm(ssr, { recursive: true, force: true });
 
 console.log('HTML estático gerado em dist/index.html');
