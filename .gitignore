@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-ssr
+
+# material de referência (não vai pro site)
+imagens-de-auxilio
+ideia.md

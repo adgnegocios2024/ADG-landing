@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Rubik Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Roxo da marca: #37009a é o fundo exato do logo. */
+  --color-roxo-950: #130538;
+  --color-roxo-900: #1b0750;
+  --color-roxo-800: #270a70;
+  --color-roxo-700: #37009a;
+  --color-roxo-600: #4d1fbe;
+  --color-roxo-500: #6d48dc;
+  --color-roxo-300: #b9aaf0;
+  --color-roxo-200: #d5ccf8;
+  --color-roxo-100: #ece7fe;
+
+  /* Ação: botões e destaques operacionais. */
+  --color-neon: #a4f01c;
+  --color-turquesa: #1fe3cf;
+
+  /* Exclusivo de coroas, estrelas, selos e destaques de qualidade. */
+  --color-ouro: #f8bb2d;
+  --color-ouro-claro: #ffdc7a;
+
+  /* Somente para estados de problema (bloqueio, suspensão, queda). */
+  --color-coral: #ff6256;
+
+  --animate-pan: pan 42s linear infinite;
+  --animate-pulso: pulso 2.2s ease-out infinite;
+  --animate-surgir: surgir 0.45s ease-out both;
+
+  @keyframes pan {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes pulso {
+    0% {
+      transform: scale(0.7);
+      opacity: 0.9;
+    }
+    100% {
+      transform: scale(2.1);
+      opacity: 0;
+    }
+  }
+
+  @keyframes surgir {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-roxo-950);
+    color: #fff;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-turquesa);
+    outline-offset: 3px;
+  }
+}
+
+/* "invisível" no H1: a palavra vai sumindo da esquerda para a direita. */
+.texto-fantasma {
+  background: linear-gradient(90deg, #fff 8%, rgb(255 255 255 / 0.28) 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Contador animado do medidor de força. */
+@property --pct {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.medidor-valor {
+  counter-reset: pct var(--pct);
+  transition: --pct 1.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.medidor-valor::before {
+  content: counter(pct) "%";
+}
+
+.sem-scrollbar {
+  scrollbar-width: none;
+}
+
+.sem-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
